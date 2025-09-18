@@ -1,4 +1,5 @@
 // redwire prototype entry point (the key-value store).
+// prototype entry point for redwire
 package main
 
 import (
