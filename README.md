@@ -1,7 +1,28 @@
+# High-Performance In-Memory Key-Value Store (Redis Clone)
 
+A lightweight Redis-compatible in-memory key-value store built in Go.
 
-## Prototype status
+## Tech Stack
+- Go
+- POSIX sockets
+- Concurrency (mutex-based thread safety)
 
-The prototype builds and prints its banner; the full implementation follows.
+## Features
+- SET/GET/DEL/PING commands (Redis-like protocol)
+- Thread-safe operations
+- CLI interface
 
-Prototype work toward the key-value store.
+## Run
+```bash
+go run main.go
+```
+
+## Usage
+```
+127.0.0.1:6379> SET mykey "Hello World"
+OK
+127.0.0.1:6379> GET mykey
+"Hello World"
+127.0.0.1:6379> PING
+PONG
+```
