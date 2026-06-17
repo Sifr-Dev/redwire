@@ -9,7 +9,7 @@
 <p>
   <img alt="Go 1.26.3" src="https://img.shields.io/badge/GO-1.26.3-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=05070a">
   <img alt="Build: go build" src="https://img.shields.io/badge/BUILD-GO_BUILD-c8cdd7?style=for-the-badge&labelColor=05070a">
-  <img alt="Tests: 36 passing + fuzz" src="https://img.shields.io/badge/TESTS-36_PASSING_%2B_FUZZ-39c5cf?style=for-the-badge&labelColor=05070a">
+  <img alt="Tests: 17 passing + fuzz" src="https://img.shields.io/badge/TESTS-17_PASSING_%2B_FUZZ-39c5cf?style=for-the-badge&labelColor=05070a">
   <img alt="License MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043?style=for-the-badge&labelColor=05070a">
   <img alt="CI" src="https://github.com/Sifr-Dev/redwire/actions/workflows/ci.yml/badge.svg">
 </p>
@@ -58,8 +58,8 @@ The module, binary and package are all named `redwire`.
   ambiguous directory-`fsync` case called out (`store_test.go`).
 - **Graceful shutdown** — SIGINT/SIGTERM stop the listener, close clients, wait
   for handlers and exit zero (`cmd/redwire/main.go`; `server_test.go`).
-- **36 Go tests** plus a fuzz target; CI runs formatting, vet, race tests, build
-  and a bounded 5 s fuzz run.
+- **17 Go tests plus one fuzz target**; CI runs formatting,
+  vet, race tests, build and a bounded 5 s fuzz run.
 - **Packaging** — `packaging/arch/PKGBUILD` and `docs/RELEASE.md`.
 
 ## Quick start
@@ -99,9 +99,16 @@ Observed on this machine (2025-05-15; Go 1.27.4, AMD Ryzen 7 7435HS, Linux
 ok  github.com/Sifr-Dev/redwire/internal/resp    1.154s
 ok  github.com/Sifr-Dev/redwire/internal/server  1.023s
 ok  github.com/Sifr-Dev/redwire/internal/store   1.222s
-36 tests (unit, loopback TCP, recovery, injected fsync failures), -race
+17 tests + 1 fuzz target (26 outcomes with subtests; unit, loopback TCP, recovery, injected fsync failures), -race
 fuzz: 1,531,074 execs in 5 s (~308k/s), PASS
 ```
+
+**How tests are counted.** Go counts a test function once: `internal/resp` has
+5 tests plus `FuzzReadCommand`, `internal/server` has 4, and `internal/store`
+has 8, for 17 tests and 1 fuzz target. `go test -v` prints 26 outcomes because
+the fuzz target runs its 5 seed corpus entries and three corruption cases run as
+subtests. The `packaging/arch/src/` tree contains a release snapshot of the same
+test files and is not part of the module, so it is not counted.
 
 Recovery check: after 500 synchronous `SET`s and a clean stop, restarting against
 the same snapshot returned `k0 = v0` and `k499 = v499`.
