@@ -158,7 +158,7 @@ go test ./internal/resp -run '^$' -fuzz '^FuzzReadCommand$' -fuzztime=5s
 ok  internal/resp    1.113s
 ok  internal/server  1.024s
 ok  internal/store   1.172s
-36 اختبارًا مع -race، 0 فشل
+17 اختبارًا وهدف fuzz واحد مع -race، 0 فشل
 ```
 
 فحص حي: بعد `SET` نظيف وإيقاف سليم، أُعيد تشغيل الخادم على اللقطة نفسها فأعاد
