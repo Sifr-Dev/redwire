@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="redwire — خادم مفتاح/قيمة RESP2 محدود" width="100%">
+<img src="assets/banner.svg" alt="redwire: خادم مفتاح/قيمة RESP2 محدود" width="100%">
 
 # redwire
 
@@ -120,8 +120,8 @@ $ ./redwire cli TTL greeting
 
 500 عملية `SET` متتالية استغرقت 0.205 ثانية (نحو 2,400 عملية في الثانية)، و500
 عملية `GET` استغرقت 0.045 ثانية (نحو 11,000 في الثانية) عبر loopback مع اللقطة
-على نظام ملفات هذا الجهاز. رقم `SET` يحكمه `fsync` وكتابة اللقطة الكاملة، وهذا هو
-التصميم. الجهاز والطريقة في [docs/benchmarks.md](docs/benchmarks.md).
+على نظام الملفات في عتاد القياس. رقم `SET` يحكمه `fsync` وكتابة اللقطة الكاملة،
+وهذا هو التصميم. العتاد والطريقة في [docs/benchmarks.md](docs/benchmarks.md).
 
 ## الاختبار
 
@@ -140,8 +140,9 @@ ok  	github.com/Sifr-Dev/redwire/internal/server	1.022s
 ok  	github.com/Sifr-Dev/redwire/internal/store	1.177s
 ```
 
-17 اختبار Go وهدف تلغيم واحد، تغطي قارئ البروتوكول وقواعد انتهاء الصلاحية وصيغة
-اللقطة وأعطال `fsync` وإعادة التسمية المُحقونة وسلوك TCP عبر loopback والإيقاف.
+تضم المجموعة 17 اختبار Go وهدف تلغيم واحدًا، تغطّي قارئ البروتوكول وقواعد انتهاء
+الصلاحية وصيغة اللقطة وأعطال `fsync` وإعادة التسمية المُحقونة وسلوك TCP عبر
+loopback والإيقاف.
 ويشغّل CI التنسيق وvet واختبارات السباق والبناء وجولة تلغيم قصيرة. تفاصيل
 الاختبارات في [docs/verification.md](docs/verification.md)، وبنية الحزم في
 [docs/architecture.md](docs/architecture.md).
