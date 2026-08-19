@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="redwire — bounded RESP2 key-value server" width="100%">
+<img src="assets/banner.svg" alt="redwire: bounded RESP2 key-value server" width="100%">
 
 # redwire
 
@@ -16,122 +16,160 @@
 
 </div>
 
-A small key-value server that speaks the Redis wire protocol (RESP2) and saves
-every change to disk before it replies. It is not Redis. It supports ten
-commands and has hard limits.
+redwire is a bounded RESP2 key-value server written in Go. It stores strings
+and writes a full, checksummed snapshot to disk before it acknowledges a
+mutation. It is not Redis: it implements nine commands, rejects inline commands,
+and enforces hard limits on keys, memory, connections, and request size.
+
+Use it as a small local store or as a reference for synchronous atomic snapshot
+writes. Do not expose it to a network: there is no authentication, no TLS, and
+no ACL.
 
 <p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
-
-Use it to learn how durable writes work, or as a tiny local store. Do not expose
-it to a network: there is no authentication and no TLS.
 
 ## Install
 
 ```sh
-git clone https://github.com/Sifr-Dev/redwire.git
-cd redwire
-go build -o redwire ./cmd/redwire
+go install github.com/Sifr-Dev/redwire/cmd/redwire@latest
 ```
 
-The module, the binary and the package are all named `redwire`. An Arch recipe
-lives in `packaging/arch/`, and the release steps are in
-[docs/RELEASE.md](docs/RELEASE.md).
+The main package lives in `cmd/redwire`, so the install path includes it. The
+command installs the `redwire` binary into `$(go env GOBIN)` when that variable
+is set, otherwise into `$(go env GOPATH)/bin`. It requires Go 1.26.3 or newer.
+The module path is `github.com/Sifr-Dev/redwire`, the command package is
+`cmd/redwire`, and the installed binary is `redwire`.
 
 ## Quick start
 
-Start the server on loopback with a snapshot file:
-
-```sh
-./redwire server -addr 127.0.0.1:6379 -snapshot ./redwire.json
-```
+Start the server on loopback with a snapshot file in one terminal:
 
 ```console
-$ ./redwire cli SET greeting hello
-+OK
-$ ./redwire cli PEXPIRE greeting 60000
-(integer) 1
-$ ./redwire cli TTL greeting
-(integer) 60
-$ ./redwire cli GET greeting
+$ redwire server -addr 127.0.0.1:6391 -snapshot ./redwire.json
+redwire: listening on 127.0.0.1:6391 (snapshot="./redwire.json")
+```
+
+Then use `redis-cli` in another terminal. This is a real transcript from a
+local run:
+
+```console
+$ redis-cli --no-raw -p 6391 PING
+PONG
+$ redis-cli --no-raw -p 6391 SET greeting hello
+OK
+$ redis-cli --no-raw -p 6391 GET greeting
 "hello"
-$ ./redwire cli EXISTS greeting
+$ redis-cli --no-raw -p 6391 EXISTS greeting
 (integer) 1
-$ ./redwire cli DEL greeting
+$ redis-cli --no-raw -p 6391 PEXPIRE greeting 60000
 (integer) 1
-$ ./redwire cli GET greeting
+$ redis-cli --no-raw -p 6391 TTL greeting
+(integer) 60
+$ redis-cli --no-raw -p 6391 PTTL greeting
+(integer) 59990
+$ redis-cli --no-raw -p 6391 DEL greeting
+(integer) 1
+$ redis-cli --no-raw -p 6391 GET greeting
 (nil)
-$ ./redwire cli TTL greeting
+$ redis-cli --no-raw -p 6391 TTL greeting
 (integer) -2
 ```
 
-An empty `-snapshot` turns saving off. The address defaults to loopback.
+An empty `-snapshot` turns saving off. The default address is
+`127.0.0.1:6379`.
 
 ## Commands
 
-| Command | Notes |
-|---|---|
-| `PING`, `QUIT` | |
-| `SET`, `GET`, `DEL`, `EXISTS` | |
-| `PEXPIRE key ms` | Zero or a negative value deletes the key |
-| `TTL`, `PTTL` | `-1` no expiry, `-2` no such key. `TTL` rounds up, `PTTL` rounds down |
+| Command | Reply | Notes |
+|---|---|---|
+| `PING [message]` | `+PONG` or the message as a bulk string | |
+| `SET key value` | `+OK` | Clears any previous TTL |
+| `GET key` | bulk string or nil | |
+| `DEL key` | `:1` or `:0` | |
+| `EXISTS key` | `:1` or `:0` | |
+| `PEXPIRE key ms` | `:1` or `:0` | Zero or a negative value deletes the key |
+| `TTL key` | `:seconds`, `:-1`, or `:-2` | Rounds up; `-1` no expiry, `-2` absent |
+| `PTTL key` | `:milliseconds`, `:-1`, or `:-2` | Rounds down |
+| `QUIT` | `+OK`, then closes | |
 
-Requests must be arrays of bulk strings. Inline commands are rejected, and
-anything else is not supported.
+Requests must be arrays of bulk strings. Inline commands are rejected, and a
+wrong argument count returns an error.
+
+## Deliberately not implemented
+
+- Data types other than strings: lists, sets, hashes, sorted sets, streams,
+  bitmaps, HyperLogLog, and geospatial indexes.
+- `SET` options (`EX`, `PX`, `NX`, `XX`, `KEEPTTL`, `GET`) and multi-key or
+  numeric commands (`MSET`, `MGET`, `APPEND`, `INCR`, `DECR`, `TYPE`, `KEYS`,
+  `SCAN`, `RENAME`, `FLUSHDB`).
+- Transactions (`MULTI`/`EXEC`), pub/sub, scripting (`EVAL`), cluster,
+  replication, and RESP3.
+- Authentication, TLS, ACLs, protected mode, `CONFIG`, `INFO`, `MONITOR`, and a
+  `SHUTDOWN` command. The process exits on SIGINT or SIGTERM.
+- Multiple databases. There is one keyspace.
+- RDB or AOF persistence. The only persistence format is the redwire JSON
+  snapshot.
 
 ## Options and limits
 
 | Option | Default | Meaning |
 |---|---|---|
-| `-addr` | loopback | Listen address |
-| `-snapshot` | none | File to save to; empty means memory only |
-| `-max-keys` | 10,000 | Most keys |
+| `-addr` | `127.0.0.1:6379` | Listen address |
+| `-snapshot` | none | Snapshot file; empty means memory only |
+| `-max-keys` | 10,000 | Most live keys |
 | `-max-memory-bytes` | 64 MiB | Most live key and value bytes |
 | `-max-connections` | 128 | Most clients |
 
-Per command: at most 1,024 elements, 1 MiB per value and 2 MiB in total. A
-connection is closed after 30 seconds idle or mid-command, and a reply must be
-written within 10 seconds. SIGINT and SIGTERM shut the server down cleanly.
+A single command is limited to 1,024 elements, 1 MiB per bulk string, 2 MiB in
+total, and 512 bytes per header line. A connection is closed after 30 seconds
+idle or mid-command, and a reply must be written within 10 seconds. SIGINT and
+SIGTERM shut the server down cleanly.
 
-## How saving works
+The memory limit counts live key and value bytes only. It does not include Go
+heap overhead, map overhead, the candidate copy, JSON and base64 buffers, or the
+operating system page cache, so a snapshot write can use more process memory
+than `-max-memory-bytes`. The limits are hard: a mutation that would exceed the
+key or byte bound is rejected and both memory and the snapshot stay unchanged.
 
-For each change it writes a full snapshot to a temp file, syncs it, renames it
-over the old one, syncs the folder, and only then replies. If a step fails,
-memory and the old snapshot stay unchanged. On start, a damaged or truncated
-snapshot stops startup instead of loading partial data. The snapshot is
-versioned JSON with a CRC-32.
+## Durability guarantee
 
-The ambiguous case is a failure when syncing the folder after the rename: the
-command returns an error and the new state is not published in memory, but the
-renamed snapshot may still survive a crash. It is always whole and checksummed.
+A successful write is on disk before the reply leaves the server. Each mutation
+runs the same sequence under one lock:
 
-## Limits
+1. Apply the mutation to a candidate copy of the map and enforce the key and
+   byte limits.
+2. Encode the candidate as the versioned JSON snapshot with a CRC-32.
+3. Write it to a unique temporary file in the snapshot directory, `fsync` the
+   file, and close it.
+4. `rename` the temporary file over the configured snapshot path.
+5. `fsync` the parent directory, publish the candidate in memory, and reply.
 
-- Every change rewrites the whole snapshot, so writes get slower as the data
-  grows.
-- No append log, compaction, background saving, transactions, pub/sub,
-  scripting, cluster, replication or RESP3.
-- No AUTH, TLS, ACL, or safe use of one snapshot by two processes.
-- Memory limits count live key and value bytes, not total process memory.
-- Expired keys are removed lazily and can stay in the file until the next write.
-- Failure tests inject errors. They are not power-loss tests.
-- The Arch package snapshot under `packaging/arch/` is from 0.1.1 and is not
-  regenerated by CI.
+The rename is atomic. A crash before step 4 leaves the previous snapshot
+intact. A crash after step 4 leaves either the old snapshot or the new snapshot,
+never a mixture. At startup the decoder refuses a truncated, corrupt,
+duplicate-key, or wrong-version file, so the server never starts from a partial
+snapshot.
 
-## What it does not do
+The guarantee has one limit. If step 5 fails after the rename because the
+directory `fsync` returns an error, the command returns an error and the
+in-memory state is not published, but the new snapshot may already be on disk
+and can survive a crash. The new file is whole and checksummed. No path
+publishes a torn snapshot.
 
-- No append-only log and no background checkpoint.
-- No RESP3 and no pipelined batching.
-- No AUTH, TLS or ACL, and no file locking for a second writer.
-- No transactions, pub/sub, scripting, cluster or replication.
-- No concurrent load benchmark or dataset-size sweep.
+Writes are serialized. While one mutation is writing its snapshot, a second
+write blocks on the store lock and runs after the first commit finishes. It
+sees the first write in the candidate it snapshots. Reads take the same lock, so
+a client never observes a half-applied mutation. The cost is that every write
+copies and rewrites the full dataset, so write latency grows with the number of
+live keys and bytes.
 
 ## Performance
 
-500 sequential `SET`s took 0.205 s (about 2,400 operations per second) and 500
-`GET`s took 0.045 s (about 11,000 per second) over loopback, with the snapshot on
-this machine's filesystem. The `SET` figure is dominated by the `fsync` and the
-full-snapshot write, which is the design. Method and hardware are in
-[docs/benchmarks.md](docs/benchmarks.md).
+On the machine in [docs/benchmarks.md](docs/benchmarks.md), the median of three
+runs of 500 sequential `SET`s against a snapshot on the root filesystem was
+1.438 s (about 348 operations per second). The median `GET` run was 0.051 s
+(about 9,700 operations per second). The `SET` figure is dominated by the
+`fsync` and the full-snapshot rewrite, which is the design. The `GET` figure is
+client-bound because the benchmark waits for each reply.
 
 ## Testing
 
@@ -140,25 +178,23 @@ gofmt -l cmd internal
 go vet ./...
 go test -race -count=1 ./...
 go build ./...
-go test ./internal/resp -run '^$' -fuzz '^FuzzReadCommand$' -fuzztime=5s
+go test ./internal/resp -run '^$' -fuzz '^FuzzReadCommand$' -fuzztime=10s
 ```
 
-```console
-$ go test -race -count=1 ./...
-ok  	github.com/Sifr-Dev/redwire/internal/resp	1.113s
-ok  	github.com/Sifr-Dev/redwire/internal/server	1.022s
-ok  	github.com/Sifr-Dev/redwire/internal/store	1.177s
-```
-
-17 Go tests and one fuzz target, covering the protocol reader, TTL rules, the
-snapshot format, injected `fsync` and rename failures, loopback TCP behaviour and
-shutdown. CI runs formatting, vet, the race tests, the build and a bounded fuzz
-run. Test details are in [docs/verification.md](docs/verification.md) and the
-package layout in [docs/architecture.md](docs/architecture.md).
+The module has 17 top-level Go tests and one fuzz target: 5 tests in
+`internal/resp`, 4 in `internal/server`, and 8 in `internal/store`. The fuzz
+target feeds arbitrary bytes to the RESP2 reader and fails on a panic, an
+accepted command above 1,024 elements, or an accepted bulk above 1 MiB. A
+10-second run completed 4,398,678 executions with no failure; the target added
+three interesting corpus inputs on its first run and none on the repeat run that
+started from the 32-entry corpus. CI runs formatting, vet, the race tests, the
+build, and a 5-second fuzz run. Test details are in
+[docs/verification.md](docs/verification.md) and the package layout is in
+[docs/architecture.md](docs/architecture.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, Copyright (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
 
 ---
 
