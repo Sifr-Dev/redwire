@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, renaissance/bounded-persistence]
+    branches: [main]
   pull_request:
 
 permissions:
