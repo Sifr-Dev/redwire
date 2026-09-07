@@ -1,6 +1,6 @@
-// redwire is the single binary for the Cipher Redis project:
+// redwire is a bounded RESP2 key-value server and client:
 //
-//	redwire server [-addr 127.0.0.1:6379]   serve RESP2 on TCP
+//	redwire server [-addr 127.0.0.1:6379]      serve RESP2 on TCP
 //	redwire cli [-addr addr] [COMMAND arg...]  one-shot or REPL client
 package main
 
@@ -63,8 +63,8 @@ func runServer(args []string) {
 		fmt.Fprintf(os.Stderr, "server: recover snapshot: %v\n", err)
 		os.Exit(1)
 	}
-	// Refuse to listen when a persistent store starts without a usable snapshot;
-	// otherwise a transient configuration error could silently lose durability.
+	// A damaged snapshot is an error from Open, so the process exits before it
+	// opens the listener. A failed recovery never starts a writable server.
 	srv := server.NewWithConfig(st, server.Config{MaxConnections: *maxConnections})
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
