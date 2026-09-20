@@ -11,7 +11,7 @@ sha256sums=('fa55158381514f363b3271c217371323046a2a66df55ed8fd22ac371625ad83b')
 
 build() {
   cd "$pkgname-$pkgver"
-  export CGO_ENABLED=1
+  export CGO_ENABLED=0
   go build -trimpath -o redwire ./cmd/redwire
 }
 
