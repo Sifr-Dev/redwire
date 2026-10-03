@@ -71,10 +71,9 @@ $ redis-cli --no-raw -p 6391 PTTL durable
 ```
 
 The failure tests use package-level hooks to inject an error in the file
-`fsync`, the rename, or the directory `fsync`. They verify that a failed
-mutation does not change the in-memory store or the old snapshot. They are not
-power-loss tests and they do not claim to simulate a disk that acknowledges
-writes out of order.
+`fsync` or the directory `fsync`. They verify that a failed mutation does not
+change the in-memory store or the old snapshot. They are not power-loss tests
+and they do not claim to simulate a disk that acknowledges writes out of order.
 
 ## Raw protocol
 
