@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="redwire: خادم مفتاح/قيمة RESP2 محدود" width="100%">
-
 # redwire
+
+<p align="center"><img src="assets/brand/product.svg" alt="redwire" width="64" height="64"></p>
 
 **خادم مفتاح/قيمة صغير ومحدود الموارد، يكتب لقطة كاملة وذرّية إلى القرص قبل كل رد.**
 
@@ -176,15 +176,10 @@ go test ./internal/resp -run '^$' -fuzz '^FuzzReadCommand$' -fuzztime=10s
 تفاصيل الاختبارات في [docs/verification.md](docs/verification.md)، وبنية الحزم
 في [docs/architecture.md](docs/architecture.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/redwire/">redwire</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## الترخيص
 
 MIT، حقوق النشر (c) 2026 Mohamed Salahy. انظر [LICENSE](LICENSE).
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="علامة Sifr" width="40" height="40"><br>
-  <a href="README.md">English</a>
-</p>
 
 </div>
