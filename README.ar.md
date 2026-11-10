@@ -176,6 +176,8 @@ go test ./internal/resp -run '^$' -fuzz '^FuzzReadCommand$' -fuzztime=10s
 تفاصيل الاختبارات في [docs/verification.md](docs/verification.md)، وبنية الحزم
 في [docs/architecture.md](docs/architecture.md).
 
+الوثائق العميقة في [`docs/`](docs/)، ونسخها العربية في [`docs/ar/`](docs/ar/).
+
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/redwire/">redwire</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص

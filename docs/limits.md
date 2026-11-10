@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 ## Single node
 
 redwire serves one keyspace from one process and persists it to one snapshot
