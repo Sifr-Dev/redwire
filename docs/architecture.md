@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 redwire is one process with one keyspace and one snapshot file. The binary has a
 `server` subcommand that listens on TCP and a `cli` subcommand that sends the
 same RESP2 commands over a socket. The packages are deliberately small:

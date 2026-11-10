@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 ## Gates
 
 These commands are the release gate. The outputs below are from a run with Go
