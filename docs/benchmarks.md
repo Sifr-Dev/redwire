@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 Loopback with one RESP client and 500 sequential operations per phase against a
 snapshot on the root filesystem.
 
