@@ -1,0 +1,26 @@
+Source: redwire
+Section: database
+Priority: optional
+Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               golang-go (>= 2:1.26~)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Sifr-Dev/redwire
+Vcs-Git: https://github.com/Sifr-Dev/redwire.git
+Vcs-Browser: https://github.com/Sifr-Dev/redwire
+
+Package: redwire
+Architecture: any
+Depends: ${misc:Depends}
+Description: bounded RESP2 key-value server and command line client
+ redwire is a small key-value server written in Go. It stores strings in
+ memory and writes a full, CRC-32 checked snapshot to disk before it
+ acknowledges a mutation, so an acknowledged write survives a restart.
+ .
+ Limits on key count, live memory, active connections and request size are
+ explicit, enforced and configurable on the command line. The same binary
+ carries a one-shot and interactive client for the nine supported commands.
+ .
+ redwire speaks a subset of RESP2, not Redis: there is no authentication, no
+ TLS and no ACLs, and the server must not be exposed to an untrusted network.

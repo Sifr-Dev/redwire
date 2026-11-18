@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+# redwire is a single Go binary with no third-party modules, so the build and
+# the test run need no network access.
+export GOTOOLCHAIN = local
+export GOFLAGS = -mod=mod
+export CGO_ENABLED = 0
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -trimpath -buildvcs=false -o bin/redwire ./cmd/redwire
+
+override_dh_auto_test:
+	go test ./...
+
+override_dh_auto_install:
+	install -Dm755 bin/redwire debian/redwire/usr/bin/redwire
+	install -Dm644 README.md debian/redwire/usr/share/doc/redwire/README.md

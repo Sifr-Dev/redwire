@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>264395179+mohamedsalahi@users.noreply.github.com</email>
+		<name>Mohamed Salahy</name>
+	</maintainer>
+	<longdescription>
+		redwire is a small key-value server written in Go. It stores strings in
+		memory and writes a full, CRC-32 checked snapshot to disk before it
+		acknowledges a mutation. Limits on key count, live memory, active
+		connections and request size are explicit and enforced. It speaks a
+		subset of RESP2, not Redis, and has no authentication, TLS or ACLs.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">Sifr-Dev/redwire</remote-id>
+	</upstream>
+</pkgmetadata>
