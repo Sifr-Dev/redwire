@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="redwire: bounded RESP2 key-value server" width="100%">
-
 # redwire
+
+<p align="center"><img src="assets/brand/product.svg" alt="redwire" width="64" height="64"></p>
 
 **A small, bounded RESP2 key-value server with synchronous atomic snapshots.**
 
@@ -192,13 +192,8 @@ build, and a 5-second fuzz run. Test details are in
 [docs/verification.md](docs/verification.md) and the package layout is in
 [docs/architecture.md](docs/architecture.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/redwire/">redwire</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## License
 
 MIT, Copyright (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="Sifr mark" width="40" height="40"><br>
-  <a href="README.ar.md">العربية</a>
-</p>
