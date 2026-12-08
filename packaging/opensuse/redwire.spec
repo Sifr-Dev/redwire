@@ -62,6 +62,6 @@ install -Dpm 0755 bin/redwire %{buildroot}%{_bindir}/redwire
 %doc README.md
 
 %changelog
-* Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 0.1.1
+* Thu Dec 03 2026 Mohamed Salahy <salahy@tutanota.com> - 0.1.1
 - Initial openSUSE packaging of the 0.1.1 tag
 - Build the bounded RESP2 server and CLI as one static binary
