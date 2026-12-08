@@ -3,4 +3,4 @@ redwire (0.1.1-1) unstable; urgency=medium
   * Initial Debian packaging. Builds the bounded RESP2 server and its command
     line client from the v0.1.1 tag tarball and installs /usr/bin/redwire.
 
- -- Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>  Thu, 03 Dec 2026 03:00:00 +0000
+ -- Mohamed Salahy <salahy@tutanota.com>  Thu, 03 Dec 2026 03:00:00 +0000
