@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#020307"/><path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/><g transform="translate(32 32) scale(1.7902) translate(-32 -32)">
-<g clip-path="url(#clip0_6_5827)">
-
-
-<path d="M19.7333 43.2001C25.9189 43.2001 30.9333 38.1856 30.9333 32C30.9333 25.8145 25.9189 20.8 19.7333 20.8C13.5477 20.8 8.53333 25.8145 8.53333 32C8.53333 38.1856 13.5477 43.2001 19.7333 43.2001Z" fill="#020307"/>
-<path d="M19.7333 36.2666C22.0897 36.2666 24 34.3564 24 31.9999C24 29.6435 22.0897 27.7333 19.7333 27.7333C17.3769 27.7333 15.4667 29.6435 15.4667 31.9999C15.4667 34.3564 17.3769 36.2666 19.7333 36.2666Z" fill="#E8EDE9"/>
-<path d="M51.7333 29.6H30.9333V34.4H51.7333V29.6Z" fill="#020307"/>
-<path d="M47.4667 35.2H42.6667V44.2666H47.4667V35.2Z" fill="#020307"/>
-<path d="M53.3333 35.2H49.6V42.1333H53.3333V35.2Z" fill="#020307"/>
-<path d="M19.7333 34.1334C20.9115 34.1334 21.8667 33.1782 21.8667 32C21.8667 30.8218 20.9115 29.8667 19.7333 29.8667C18.5551 29.8667 17.6 30.8218 17.6 32C17.6 33.1782 18.5551 34.1334 19.7333 34.1334Z" fill="#F93A7A"/>
-</g>
-<defs>
-<clipPath id="clip0_6_5827">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="redwire emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><line x1="20" y1="24" x2="80" y2="76" stroke="#0D0F17" stroke-width="9" stroke-linecap="square"/><line x1="20" y1="76" x2="80" y2="24" stroke="#DC3522" stroke-width="9" stroke-linecap="square"/><circle cx="20" cy="24" r="6" fill="#F59E0B"/><circle cx="80" cy="76" r="6" fill="#F59E0B"/></svg>
