@@ -94,21 +94,6 @@ An empty `-snapshot` turns saving off. The default address is
 Requests must be arrays of bulk strings. Inline commands are rejected, and a
 wrong argument count returns an error.
 
-## Deliberately not implemented
-
-- Data types other than strings: lists, sets, hashes, sorted sets, streams,
-  bitmaps, HyperLogLog, and geospatial indexes.
-- `SET` options (`EX`, `PX`, `NX`, `XX`, `KEEPTTL`, `GET`) and multi-key or
-  numeric commands (`MSET`, `MGET`, `APPEND`, `INCR`, `DECR`, `TYPE`, `KEYS`,
-  `SCAN`, `RENAME`, `FLUSHDB`).
-- Transactions (`MULTI`/`EXEC`), pub/sub, scripting (`EVAL`), cluster,
-  replication, and RESP3.
-- Authentication, TLS, ACLs, protected mode, `CONFIG`, `INFO`, `MONITOR`, and a
-  `SHUTDOWN` command. The process exits on SIGINT or SIGTERM.
-- Multiple databases. There is one keyspace.
-- RDB or AOF persistence. The only persistence format is the redwire JSON
-  snapshot.
-
 ## Options and limits
 
 | Option | Default | Meaning |
