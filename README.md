@@ -2,7 +2,7 @@
 
 # redwire
 
-<p align="center"><img src="assets/brand/product.svg" alt="redwire" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/redwire/main/.github/banner.svg" alt="redwire" width="72" height="72"></p>
 
 **A small, bounded RESP2 key-value server with synchronous atomic snapshots.**
 
