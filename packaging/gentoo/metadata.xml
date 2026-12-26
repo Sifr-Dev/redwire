@@ -3,7 +3,7 @@
 <pkgmetadata>
 	<maintainer type="person">
 		<email>salahy@tutanota.com</email>
-		<name>Mohamed Salahy</name>
+		<name>Mohamed Abdullah Salahi</name>
 	</maintainer>
 	<longdescription>
 		redwire is a small key-value server written in Go. It stores strings in

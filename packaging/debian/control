@@ -1,7 +1,7 @@
 Source: redwire
 Section: database
 Priority: optional
-Maintainer: Mohamed Salahy <salahy@tutanota.com>
+Maintainer: Mohamed Abdullah Salahi <salahy@tutanota.com>
 Build-Depends: debhelper-compat (= 13),
                golang-go (>= 2:1.26~)
 Standards-Version: 4.7.0
